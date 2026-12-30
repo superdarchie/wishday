@@ -55,3 +55,10 @@ test('large notes use the byte limit of the restore screen', () => {
   const item = { ...person, note: '語'.repeat(1000) }
   assert.throws(() => serializeBook(Array(1700).fill(item)), /5 MB/)
 })
+
+test('an example landing on leap day remains editable with a valid birthday', () => {
+  const today = new Date(2028, 1, 23)
+  const example = examples(today)[1]
+  assert.equal(example.day, 29)
+  assert.equal(validDate(example.month, example.day, today, example.year), true)
+})

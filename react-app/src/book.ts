@@ -63,6 +63,7 @@ export function parseBook(data: string, today: Date): Birthday[] {
 export function examples(today: Date): Birthday[] {
   const sample = (name: string, inDays: number, age: number, avatar: string, note?: string) => {
     const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + inDays, 12)
+    const year = date.getFullYear() - age
     return {
       id: 'example-' + avatar,
       name,
@@ -70,7 +71,7 @@ export function examples(today: Date): Birthday[] {
       note,
       day: date.getDate(),
       month: date.getMonth() + 1,
-      year: date.getFullYear() - age,
+      year: date.getDate() <= daysInMonth(date.getMonth() + 1, year) ? year : undefined,
     }
   }
   return [

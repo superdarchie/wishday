@@ -61,6 +61,7 @@ function Hero({ next, onClick }: { next?: Entry; onClick: () => void }) {
             <span className="countdown">
               <Clock3 size={18} strokeWidth={2.4} />
               {countdown(next.days)}
+              <ChevronRight size={17} strokeWidth={2.4} />
             </span>
           </>
         ) : (
@@ -83,7 +84,9 @@ function Rows({ entries, select }: { entries: Entry[]; select: Select }) {
               <strong>{entry.name}</strong>
               <When entry={entry} />
             </span>
-            <span className={entry.days <= 1 ? 'soon' : ''}>{countdown(entry.days)}</span>
+            <span className={entry.days >= 0 && entry.days <= 1 ? 'soon' : ''}>
+              {countdown(entry.days)}
+            </span>
             <ChevronRight size={19} strokeWidth={2.2} />
           </button>
         </li>
@@ -133,7 +136,7 @@ function Month({ entries, today, select }: { entries: Entry[]; today: Date; sele
               key={day}
               style={i ? undefined : { gridColumnStart: first.getDay() + 1 }}
               className={offset === 0 && today.getDate() === day ? 'today' : undefined}
-              aria-label={`${short.format(new Date(year, currentMonth - 1, day))}, ${group.length} birthdays`}
+              aria-label={`${short.format(new Date(year, currentMonth - 1, day))}, ${group.length} ${group.length === 1 ? 'birthday' : 'birthdays'}`}
               aria-pressed={selected === day}
               onClick={() => setSelected(selected === day ? undefined : day)}
             >

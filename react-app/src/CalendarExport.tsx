@@ -7,6 +7,7 @@ export function CalendarExport({ people, close }: { people: Birthday[]; close: (
   const [advance, setAdvance] = useState(1)
   const [exported, setExported] = useState(false)
   const [sharingFailed, setSharingFailed] = useState(false)
+  const one = people.length === 1 ? people[0] : undefined
   const name = 'wishday.ics'
   const calendar = createCalendar(people, advance, new Date())
   const file = new File([calendar], name, { type: 'text/calendar' })
@@ -22,8 +23,23 @@ export function CalendarExport({ people, close }: { people: Birthday[]; close: (
   return (
     <div className="export">
       <p>
-        Get a yearly reminder at 9 am on{' '}
-        {people.length > 1 ? `all ${people.length} birthdays` : 'this birthday'}.
+        <strong>
+          {one ? (
+            <>
+              {one.name} ·{' '}
+              {new Date(2000, one.month - 1, one.day).toLocaleDateString('en-US', {
+                month: 'long',
+                day: 'numeric',
+              })}
+            </>
+          ) : (
+            `All ${people.length} birthdays`
+          )}
+        </strong>
+      </p>
+      <p>
+        Your calendar handles alerts. This file requests a yearly reminder at 9 am
+        {one ? '' : ' for each birthday'}.
       </p>
       <label>
         Extra reminder
@@ -40,13 +56,13 @@ export function CalendarExport({ people, close }: { people: Birthday[]; close: (
       <div className="callout">
         <CalendarPlus size={21} />
         <span>
-          Open the file in your calendar, save the events and check the alerts. Some apps skip
-          imported alerts.
+          Open the file in your calendar, save {one ? 'the event' : 'the events'} and check the
+          alerts.
         </span>
       </div>
       <p className="hint">
-        Includes names and dates only. Calendar events are separate copies. Edits and deletions here
-        won’t update them.
+        Includes {one ? 'the name and birthday' : 'names and birthdays'} only. Changes in Wishday
+        won’t update your calendar.
       </p>
       <button
         className="primary"
