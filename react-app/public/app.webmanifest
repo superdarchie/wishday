@@ -1,0 +1,14 @@
+{
+  "name":"Wishday · Birthdays",
+  "short_name":"Wishday",
+  "description":"Your birthday book",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "theme_color":"#fffaf0",
+  "background_color":"#fffaf0",
+  "icons":[
+    {"src":"wishday-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"wishday-512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
+  ]
+}

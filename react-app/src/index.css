@@ -1,69 +1,89 @@
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/fraunces/full.css';
+
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  font-family: 'DM Sans Variable', sans-serif;
+  color: #251e1c;
+  background: #fffaf0;
+  --ink: #251e1c;
+  --paper: #fffaf0;
+  --surface: #fffdf8;
+  --pink: #ffabc5;
+  --yellow: #ffe58a;
+  --lavender: #d8c5ff;
+  --subtle: #665d56;
+  --line: #e6dfd3;
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
+* {box-sizing: border-box}
+body, h1, h2, h3, ul, p, fieldset, legend {margin: 0; padding: 0}
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  min-width: 300px;
   min-height: 100vh;
+  background: radial-gradient(#af825d21 .95px, transparent 1px) 50% 3px / 22px 22px;
 }
-
-h1 {
-  font-size: 3.2em;
+.display {
+  font-family: 'Fraunces Variable', Georgia, serif;
+  font-weight: 740;
+  letter-spacing: -.045em;
   line-height: 1.1;
+  font-variation-settings: 'SOFT' 75, 'WONK' 1;
 }
-
+button, input, select, textarea {color: inherit; font: inherit}
+button, select {cursor: pointer}
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -.012em;
+  font-weight: 650;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
-button:hover {
-  border-color: #646cff;
+button svg {flex-shrink: 0}
+button, input, select, textarea, dialog {outline-offset: 3px}
+:focus-visible {outline: 3px solid #7441cf}
+button:disabled {cursor: default}
+::selection {background: var(--lavender); color: var(--ink)}
+.icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.primary, .secondary {
+  border: 2px solid var(--ink);
+  background: var(--pink);
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  box-shadow: 2px 3px var(--ink);
+  border-radius: 40px;
+  font-weight: 750;
+  transition: box-shadow .13s, transform .13s;
 }
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.secondary {background: var(--surface)}
+.icon:hover {background: #251e1c0b}
+.link {
+  min-height: 44px;
+  gap: 7px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: .95rem;
+}
+.danger {color: #9a2038}
+.delete {background: #ff909f}
+@media (hover:hover) {
+  .primary:hover, .secondary:hover {transform: translate(-1px,-1px); box-shadow: 3px 4px var(--ink)}
+  .link:hover {color: #6e449d}
+}
+.primary:active, .secondary:active {box-shadow: none; transform: translate(2px,3px)}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {animation: none !important; transition: none !important}
 }

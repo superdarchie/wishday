@@ -1,42 +1,295 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+.book {
+  width: min(100% - 80px, 880px);
+  margin-inline: auto;
+  padding: calc(38px + env(safe-area-inset-top)) 0 calc(54px + env(safe-area-inset-bottom));
 }
+header, .toolbar, .sheet-header, .month-title, .searchbox {display: flex; align-items: center}
+header {margin-bottom: 34px; gap: 18px}
+header h1 {
+  margin-right: auto;
+  font-size: 2.45rem;
+  display: flex;
+  align-items: center;
+  font-weight: 820;
+  gap: 10px;
+}
+header img {width: 48px}
+.hero {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  justify-content: flex-start;
+  padding: 36px 5.5%;
+  border-radius: 30px;
+  min-height: 274px;
+  border: 2px solid var(--ink);
+  background: var(--yellow);
+  box-shadow: 4px 5px var(--ink);
+  text-align: left;
+}
+.hero-copy {display: flex; flex-direction: column; align-items: flex-start; width: 56%}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .84rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: .115em;
+  margin-left: -4px;
+}
+.hero-title {
+  font-size: clamp(2.7rem, 6.1vw, 3.85rem);
+  margin: 10px 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.hero-title.longer {font-size: 2.35rem}
+.when {display: flex; align-items: center; flex-wrap: wrap; gap: .16em .58em; font-weight: 500; color: var(--subtle)}
+.age {display: inline-flex; align-items: center; gap: .58em}
+.age::before {content:''; background: currentColor; width: .24em; height: .24em; border-radius: 50%}
+.hero .when, .empty-intro {color: var(--ink); font-size: 1.12rem; font-weight: 570; line-height: 1.4}
+.countdown {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  background: var(--surface);
+  border: 1.75px solid;
+  border-radius: 28px;
+  font-size: 1rem;
+  font-weight: 780;
+}
+.cake {
+  position: absolute;
+  z-index: -1;
+  width: 46%;
+  right: 1.8%;
+  transition: transform .3s;
+}
+.toolbar {gap: 14px; margin: 46px 0 20px}
+.toolbar h2, .sheet-header h2 {font-size: 2.05rem; margin-right: auto}
+.switch {
+  display: flex;
+  background: var(--surface);
+  border: 1.8px solid;
+  border-radius: 28px;
+  overflow: hidden;
+}
+.switch button {width: 51px; height: 41px; border-radius: 0; outline-offset: -5px}
+.switch button:first-child {border-right: 1.6px solid}
+.switch button[aria-pressed=true] {background: var(--lavender)}
+.searchbox {
+  padding: 3px 6px 3px 16px;
+  border: 1.7px solid;
+  border-radius: 18px;
+  margin-bottom: 14px;
+  background: var(--surface);
+}
+.searchbox input {min-width: 0; flex: 1; background: transparent; border: 0; padding: 10px 12px; outline: 0}
+.searchbox:focus-within {outline: 3px solid #7441cf; outline-offset: 2px}
+.rows, .month, .empty, .add-more {
+  list-style: none;
+  background: var(--surface);
+  border: 1.8px solid;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.person {
+  width: 100%;
+  padding: 17px 26px;
+  gap: 17px;
+  justify-content: flex-start;
+  font-size: 1rem;
+  min-height: 90px;
+  text-align: left;
+  outline-offset: -5px;
+}
+.rows li + li {position: relative}
+.rows li + li::before {content:''; background: var(--line); height: 1px; position: absolute; inset: 0 25px auto}
+.avatar {width: 54px; height: 54px; flex-shrink: 0}
+.who {min-width: 0; margin-right: auto}
+.who strong {display: block; font-size: 1.2rem; font-weight: 735; margin-bottom: 2px; overflow-wrap: anywhere}
+.who .when {font-size: .97rem}
+.person > span:nth-last-child(2) {white-space: nowrap}
+.person > svg:last-child {color: var(--subtle)}
+.soon {background: #ffe0e9; padding: 4px 9px; border-radius: 20px}
+.empty, .add-more {padding: 32px 18px; width: 100%; text-align: center}
+.add-more {border: 1.5px dashed}
+aside {margin-top: 20px; text-align: center; font-size: .92rem; color: var(--subtle)}
+aside button {margin-left: 4px; color: var(--ink)}
+@media (hover:hover) {
+  .hero:hover .cake {transform: rotate(3deg) scale(1.025)}
+  .person:hover, .actions button:hover, .grid button[aria-pressed=false]:hover,
+  .switch button[aria-pressed=false]:hover, .add-more:hover {background: #fff4db}
+}
+.month-title {padding: 16px 4%; justify-content: space-between}
+.month-title h3 {font-size: 1.3rem}
+.grid {
+  padding: 0 4% 18px;
+  display: grid;
+  gap: 4px 0;
+  grid-template-columns: repeat(7,1fr);
+  justify-items: center;
+}
+.grid > span {font-size: .9rem; color: var(--subtle); padding-bottom: 8px; font-weight: 600}
+.grid button {width: min(100%,50px); position: relative; height: 48px; border-radius: 15px}
+.grid button[aria-pressed=true] {background: var(--lavender)}
+.today {box-shadow: inset 0 0 0 1.6px var(--ink)}
+.marks {position: absolute; bottom: 5px; display: flex; gap: 2px}
+.marks i {height: 6px; width: 6px; border-radius: 50%; background: #d23269}
+.month-actions {display: flex; justify-content: space-evenly}
+.month-actions .link {margin-top: -12px}
+.month .rows, .month .empty {border: 0; border-radius: 0; border-top: 1px solid var(--line)}
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+/* Sheets */
+body:has(dialog[open]) {overflow: hidden}
+dialog {
+  color: var(--ink);
+  border: 2px solid;
+  background: var(--surface);
+  padding: 0;
+  width: min(470px, 100% - 36px);
+  max-width: 100%;
+  max-height: 92dvh;
+  box-shadow: 4px 5px;
+  border-radius: 27px;
+  overscroll-behavior: contain;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+dialog[open] {animation: up .18s ease-out}
+@keyframes up {from {opacity: .4; transform: translateY(12px)}}
+dialog::backdrop {background: #271b1859}
+.sheet {padding: 22px 26px 26px}
+.sheet-header {margin: 0 -7px 22px 0}
+.sheet-header h2 {font-size: 1.8rem}
+.sheet p {line-height: 1.5; overflow-wrap: anywhere}
+.sheet .hint, .hint {font-size: .91rem; color: var(--subtle); font-weight: 450}
+[role=alert] {color: #971532; font-weight: 550}
+.editor, .details, .confirm, .preferences, .export {display: flex; flex-direction: column; gap: 15px}
+.sheet .primary {margin: 4px 0}
+fieldset {border: 0; min-width: 0}
+label, legend {font-size: .95rem; font-weight: 700; display: block}
+.optional {color: var(--subtle); font-weight: 450}
+.editor input, .sheet select, textarea {
+  display: block;
+  width: 100%;
+  background: white;
+  border: 1.5px solid #574d48;
+  border-radius: 13px;
+  padding: 11px 13px;
+  min-height: 47px;
+  font-size: 1rem;
+  font-weight: 480;
+  min-width: 0;
 }
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+textarea {resize: vertical}
+input::placeholder, textarea::placeholder {color: #786e6b}
+label > input, label > textarea, label > .select, .date-fields, .stickers {margin-top: 7px}
+.date-fields {display: grid; grid-template-columns: minmax(0,1.7fr) 1fr 1fr; gap: 8px}
+.select {position: relative}
+.select select {appearance: none; padding-right: 31px}
+.select svg {position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none}
+.date-fields + p {margin-top: 5px}
+.stickers {display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px}
+.stickers button {border: 1.6px solid transparent; border-radius: 14px; min-height: 46px}
+.stickers button[aria-pressed=true] {border-color: var(--ink); background: #ffefbe}
+.stickers svg, .stickers img {width: 36px; height: auto}
+.details {align-items: center; text-align: center; gap: 12px}
+.details .avatar {width: 82px; height: 82px}
+.details h3 {font-size: 2.1rem; max-width: 100%; overflow-wrap: anywhere}
+.details .countdown {background: var(--yellow); margin: 0}
+.details .when {justify-content: center}
+.details .primary {width: 100%}
+.note, .callout {background: #fff1c7; border-radius: 16px; padding: 16px; width: 100%; text-align: left; white-space: pre-wrap}
+.callout {display: flex; gap: 11px; line-height: 1.5; font-size: .96rem}
+.callout svg {flex-shrink: 0; margin-top: 2px}
+.actions {border-block: 1px solid var(--line)}
+.actions button, .preferences h3 {display: flex; gap: 11px; align-items: center}
+.actions button {width: 100%; min-height: 54px; justify-content: flex-start}
+.actions button + button {border-top: 1px solid var(--line)}
+.actions svg + svg {margin-left: auto}
+.preferences h3 {margin-top: 8px}
+@media (max-width: 760px) {
+  .book {width: calc(100% - 48px); padding-top: calc(25px + env(safe-area-inset-top))}
+  header {margin-bottom: 26px; gap: 11px}
+  header h1 {font-size: 2rem; gap: 7px}
+  header img {width: 39px}
+  .hero {min-height: 223px; padding: 26px 5%; border-radius: 24px; box-shadow: 3px 4px}
+  .hero .when {align-items: flex-start; flex-direction: column; gap: 0; font-size: 1rem}
+  .hero .age::before {display: none}
+  .hero-title {font-size: 2.45rem; margin: 7px 0}
+  .hero-title.longer {font-size: 1.95rem}
+  .countdown {margin-top: 17px; font-size: .95rem; padding: 7px 13px}
+  .toolbar {margin: 34px 0 16px; gap: 9px}
+  .toolbar h2 {font-size: 1.85rem}
+  .person {padding: 15px 18px; gap: 12px; min-height: 82px}
+  .rows li + li::before {inset-inline: 18px}
+  .who strong {font-size: 1.12rem}
+  .avatar {width: 48px; height: 48px}
 }
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+@media (max-width: 540px) {
+  .book {width: calc(100% - 36px); padding-top: calc(20px + env(safe-area-inset-top))}
+  header {gap: 6px; margin-bottom: 24px}
+  header h1 {font-size: 1.84rem; gap: 6px}
+  header img {width: 36px}
+  header .primary {font-size: .9rem; padding-inline: 13px; min-height: 42px; gap: 5px; box-shadow: 1px 2.5px}
+  header .primary svg {width: 17px}
+  .hero {padding: 23px 5%; min-height: 204px}
+  .eyebrow {font-size: .73rem; gap: 1px; letter-spacing: .085em}
+  .eyebrow svg {width: 18px; height: 18px}
+  .hero-title {font-size: clamp(1.86rem, 8.2vw, 2.38rem); line-height: 1.06; margin: 9px 0 8px}
+  .hero-title.longer {font-size: 1.7rem}
+  .hero .when, .empty-intro {font-size: .925rem}
+  .hero-copy {width: 57%}
+  .cake {width: 47%; right: 0}
+  .hero .countdown {margin-top: 16px; font-size: .88rem; padding: 6px 11px; gap: 6px}
+  .countdown svg {width: 16px}
+  .toolbar {margin: 29px 0 14px; gap: 4px}
+  .toolbar h2 {font-size: 1.66rem}
+  .switch button {width: 43px; height: 38px}
+  .person {padding: 14px; gap: 10px; font-size: .875rem; min-height: 80px}
+  .avatar {width: 44px; height: 44px}
+  .person > svg:last-child {width: 17px; margin-left: -7px}
+  .who strong {font-size: 1.05rem}
+  .who .when {font-size: .855rem; gap: 0 .4em}
+  .age {gap: .4em}
+  .rows, .month {border-radius: 22px}
+  .rows li + li::before {inset-inline: 14px}
+  .soon {padding: 4px}
+  .grid {padding-inline: 2%}
+  .month-title {padding: 10px 3%}
+  dialog {
+    width: 100%;
+    margin: auto 0 0;
+    max-height: 96dvh;
+    border-radius: 24px 24px 0 0;
+    box-shadow: none;
+    border-width: 2px 0 0;
   }
-  to {
-    transform: rotate(360deg);
-  }
+  .sheet {padding: 16px 21px calc(18px + env(safe-area-inset-bottom))}
+  .sheet-header {margin-bottom: 14px}
+  .sheet-header h2 {font-size: 1.65rem}
+  .stickers {grid-template-columns: repeat(4, 1fr); gap: 3px}
+  .stickers button {height: 48px}
+  .stickers .avatar {width: 39px}
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
+@media (max-width: 375px) {
+  .book {width: calc(100% - 28px)}
+  header h1 {font-size: 1.6rem; gap: 4px}
+  header img {width: 31px}
+  header {gap: 2px}
+  header .primary {padding-inline: 10px; font-size: .85rem}
+  .hero-title {font-size: 7.7vw}
+  .hero .when {font-size: .85rem}
+  .toolbar h2 {font-size: 1.46rem}
+  .person {gap: 8px; padding: 12px 10px}
+  .person .avatar {width: 39px; height: 39px}
+  .who .when {font-size: .82rem}
+  .who .age {flex-basis: 100%}
+  .who .age::before {display: none}
+  .sheet {padding-inline: 15px}
+  .date-fields {grid-template-columns: minmax(0, 1fr) 75px 71px; gap: 5px}
+  .date-fields select {padding-left: 8px; padding-right: 21px}
+  .date-fields svg {right: 5px}
 }
